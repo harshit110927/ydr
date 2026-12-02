@@ -10,8 +10,8 @@ export function initCourse() {
 
   const tl = gsap.timeline({ scrollTrigger: { trigger: slot, start: 'top 78%', once: true } });
   tl.fromTo(pass,
-    { clipPath: 'inset(0% 0% 100% 0% round 20px)', yPercent: -14, rotateX: 22, transformOrigin: '50% 0%' },
-    { clipPath: 'inset(0% 0% 0% 0% round 20px)', yPercent: 0, rotateX: 0, duration: 1.5, ease: 'power3.out', clearProps: 'clipPath' });
+    { clipPath: 'inset(0% 0% 100% 0% round 18px)', yPercent: -14, rotateX: 22, transformOrigin: '50% 0%' },
+    { clipPath: 'inset(0% 0% 0% 0% round 18px)', yPercent: 0, rotateX: 0, duration: 1.5, ease: 'power3.out', clearProps: 'clipPath' });
   if (scan) {
     tl.set(scan, { opacity: 1, left: '0%' }, '-=0.2')
       .to(scan, { left: '100%', duration: 0.8, ease: 'power1.inOut' })

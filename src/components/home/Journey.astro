@@ -68,6 +68,7 @@ const pts = stops.map((s) => px(s.lon, s.lat));
     <div class="tl" data-journey>
       <div class="tl-panel">
         <figure class="route">
+          <figcaption class="route-cap"><span class="mono">The route</span> {stops.length} stops, {stops[0].year} to {stops[stops.length - 1].year}</figcaption>
           <svg class="route-map" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="World map tracing his route from Delhi through Pyongyang, Tokyo, Oymyakon, Port Vila, Antarctica, Lahore, Chile and Lofoten to Kabul. Countries he has filmed are printed darker.">
             <g class="route-dots" fill="none" stroke-linecap="round" stroke-dasharray={`0 ${dots.pitch}`}>
               <path d={dots.off} class="d-off" />

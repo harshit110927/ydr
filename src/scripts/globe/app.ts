@@ -108,6 +108,17 @@ export async function initGlobe() {
     onSelect: openPanel,
   });
   $('#g-close')?.addEventListener('click', () => { closePanel(); globe.select(0); });
+  // Centre the planet between the heading block and the content column's right edge.
+  // The controls overlay is padded by exactly that edge (--edge), so it gives the column bound.
+  const head = $('.globe-head');
+  const overlay = $('.globe-ui');
+  globe.exploreCenterX = () => {
+    if (!head || !overlay || !exploreStage || getComputedStyle(head).position !== 'absolute') return null;
+    const stage = exploreStage.getBoundingClientRect();
+    const left = head.getBoundingClientRect().right - stage.left;
+    const right = stage.width - parseFloat(getComputedStyle(overlay).paddingRight);
+    return (left + right) / 2;
+  };
 
   const flyToCode = (code: string) => {
     const m = largest.get(code);

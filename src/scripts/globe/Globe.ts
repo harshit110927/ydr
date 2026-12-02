@@ -104,6 +104,8 @@ export class Globe {
   private placedExplore = false;
   private heroDist = 3.75;
   private flight: Flight | null = null;
+  /** Explorer only: where (px from the stage's left) the planet should be centred. Set by the UI layer. */
+  exploreCenterX: (() => number | null) | null = null;
   private raf: number | null = null;
   private last = 0;
   private revealing = false;
@@ -410,7 +412,11 @@ export class Globe {
         const hz = Math.atan(Math.tan(v) * (w / h));
         this.heroDist = 1 / Math.sin(Math.min(v, hz) * 1.75);
       } else this.heroDist = 3.75;
-    } else if (w > 1100) this.camera.setViewOffset(w, h, -w * 0.08, 0, w, h);
+    } else if (w > 1100) {
+      // Centre the planet in the space the heading leaves free, so the two never overlap
+      const cx = this.exploreCenterX?.() ?? w * 0.58;
+      this.camera.setViewOffset(w, h, -(cx - w / 2), 0, w, h);
+    }
     else this.camera.clearViewOffset();
     this.camera.updateProjectionMatrix();
     if (this.mode === 'explore') this.controls.maxDistance = this.fitDistance() + 0.01;

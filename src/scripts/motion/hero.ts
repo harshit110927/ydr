@@ -49,10 +49,12 @@ export function initHero() {
   });
 
   // MRZ lines type in like a passport reader scanning the page
+  // The MRZ is decorative: its characters live in data-text and are drawn by CSS (::before),
+  // so they never enter the page's readable text.
   for (const [li, line] of $$('[data-mrz-line]').entries()) {
-    const text = line.textContent || '';
+    const text = line.dataset.mrz || '';
     const obj = { n: 0 };
-    line.textContent = '';
+    line.dataset.text = '';
     line.style.visibility = 'visible';
     gsap.to(obj, {
       n: text.length,
@@ -62,9 +64,9 @@ export function initHero() {
       onUpdate() {
         const n = Math.floor(obj.n);
         const noise = Array.from({ length: Math.min(3, text.length - n) }, () => MRZ_CHARS[(Math.random() * MRZ_CHARS.length) | 0]).join('');
-        line.textContent = text.slice(0, n) + noise;
+        line.dataset.text = text.slice(0, n) + noise;
       },
-      onComplete() { line.textContent = text; },
+      onComplete() { line.dataset.text = text; },
     });
   }
 

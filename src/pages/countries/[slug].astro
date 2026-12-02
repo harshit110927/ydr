@@ -83,7 +83,7 @@ const jsonLd = graph(
         </nav>
         <div class="cf-hero">
           <div>
-            <p class="eyebrow"><span class="n">No. {String(p.order).padStart(3, '0')}</span><span class="rule"></span>{kind} file · {p.region}</p>
+            <p class="eyebrow"><span class="n">No. {String(p.order).padStart(3, '0')}</span><span class="rule"></span>{kind} file</p>
             <h1 class="cf-title" style={`view-transition-name: c-${p.code.toLowerCase()}`}>{p.name}</h1>
             <p class="cf-answer"><strong>{answer.split('. ')[0]}.</strong> {answer.split('. ').slice(1).join('. ')} {topLine}</p>
           </div>
@@ -98,6 +98,7 @@ const jsonLd = graph(
           <div><dt>Trips</dt><dd>{p.trips.length}</dd></div>
           <div><dt>Episodes</dt><dd>{n}</dd></div>
           {totalViews > 0 && <div><dt>Views, recorded</dt><dd>{fmtViews(totalViews)}</dd></div>}
+          <div><dt>Region</dt><dd>{p.region}</dd></div>
           <div><dt>Order</dt><dd>{p.order} of {places.length}</dd></div>
         </dl>
       </div>
